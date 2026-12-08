@@ -921,12 +921,22 @@
     .kawaii-sprite {
       width: 100%;
       height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .kawaii-char svg {
+    .kawaii-char img {
       width: 100%;
       height: 100%;
-      overflow: visible;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .kawaii-char.wide {
+      width: clamp(86px, 12vw, 114px);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1525,214 +1535,26 @@
       ytScript.src = "https://www.youtube.com/iframe_api";
       document.head.appendChild(ytScript);
 
-      // 6 nhân vật cute nét truyện tranh: Cinnamoroll, Bubu, Dudu, Chiikawa, Hachiware, Usagi
+      // 6 nhân vật cute bản vẽ chuẩn chi tiết (PNG nền trong suốt): Cinnamoroll, Bubu, Dudu, Chiikawa, Hachiware, Usagi
       const roamContainer = document.getElementById("kawaiiRoamers");
       const KAWAII_CHARACTERS = [
-        {
-          name: "Cinnamoroll",
-          svg: `<svg viewBox="0 0 120 100" fill="none">
-            <!-- Tai dài đặc trưng của Cinnamoroll -->
-            <path d="M35 36 C18 34, 4 46, 8 60 C11 69, 25 65, 36 52 Z" fill="#FFFFFF" stroke="#5B6E8C" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M13 55 C16 61, 25 58, 32 49" stroke="#C8E2FF" stroke-width="4" stroke-linecap="round"/>
-            <path d="M85 36 C102 34, 116 46, 112 60 C109 69, 95 65, 84 52 Z" fill="#FFFFFF" stroke="#5B6E8C" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M107 55 C104 61, 95 58, 88 49" stroke="#C8E2FF" stroke-width="4" stroke-linecap="round"/>
-            <!-- Đuôi cuộn bánh quế -->
-            <path d="M38 69 C28 68, 25 78, 33 81 C39 83, 42 77, 37 74 C34 73, 33 76, 35 77" fill="#FFFFFF" stroke="#5B6E8C" stroke-width="2.3" stroke-linecap="round"/>
-            <!-- Thân mũm mĩm -->
-            <path d="M43 56 C38 64, 39 81, 47 83 L50 80 L53 83 C61 81, 62 64, 57 56 Z" fill="#FFFFFF" stroke="#5B6E8C" stroke-width="2.4" stroke-linejoin="round" transform="translate(10,0)"/>
-            <!-- Tay & chân ngắn -->
-            <ellipse cx="44" cy="66" rx="6" ry="4.2" transform="rotate(-28 44 66)" fill="#FFFFFF" stroke="#5B6E8C" stroke-width="2.2"/>
-            <ellipse cx="76" cy="66" rx="6" ry="4.2" transform="rotate(28 76 66)" fill="#FFFFFF" stroke="#5B6E8C" stroke-width="2.2"/>
-            <ellipse cx="52" cy="83" rx="6.2" ry="4.2" fill="#FFFFFF" stroke="#5B6E8C" stroke-width="2.2"/>
-            <ellipse cx="68" cy="83" rx="6.2" ry="4.2" fill="#FFFFFF" stroke="#5B6E8C" stroke-width="2.2"/>
-            <!-- Đầu tròn hơi dẹt kiểu Sanrio -->
-            <ellipse cx="60" cy="44" rx="25" ry="19" fill="#FFFFFF" stroke="#5B6E8C" stroke-width="2.5"/>
-            <!-- Mắt xanh dương to long lanh -->
-            <ellipse cx="47.5" cy="43.5" rx="3.2" ry="4.5" fill="#4DA6FF"/>
-            <ellipse cx="72.5" cy="43.5" rx="3.2" ry="4.5" fill="#4DA6FF"/>
-            <circle cx="46.6" cy="41.8" r="1.2" fill="#FFFFFF"/>
-            <circle cx="71.6" cy="41.8" r="1.2" fill="#FFFFFF"/>
-            <!-- Má hồng -->
-            <ellipse cx="40.5" cy="49" rx="4.8" ry="2.7" fill="#FF9EBB" opacity="0.88"/>
-            <ellipse cx="79.5" cy="49" rx="4.8" ry="2.7" fill="#FF9EBB" opacity="0.88"/>
-            <!-- Miệng chữ w nhỏ -->
-            <path d="M55.5 48.5 Q57.8 52 60 48.5 Q62.2 52 64.5 48.5" stroke="#5B6E8C" stroke-width="2" stroke-linecap="round" fill="none"/>
-          </svg>`
-        },
-        {
-          name: "Bubu",
-          svg: `<svg viewBox="0 0 100 100" fill="none">
-            <!-- Tai gấu tròn -->
-            <circle cx="30" cy="24" r="9.5" fill="#FFFFFF" stroke="#4A352A" stroke-width="2.6"/>
-            <circle cx="70" cy="24" r="9.5" fill="#FFFFFF" stroke="#4A352A" stroke-width="2.6"/>
-            <circle cx="30" cy="24.5" r="4.8" fill="#FFB3C9"/>
-            <circle cx="70" cy="24.5" r="4.8" fill="#FFB3C9"/>
-            <!-- Thân mũm mĩm liền mạch kiểu Bubu -->
-            <path d="M29 63 C27 77, 35 86, 44 86 L46 81 L54 81 L56 86 C65 86, 73 77, 71 63 C70 55, 65 51, 50 51 C35 51, 30 55, 29 63 Z" fill="#FFFFFF" stroke="#4A352A" stroke-width="2.6" stroke-linejoin="round"/>
-            <!-- Chân ngắn -->
-            <ellipse cx="40" cy="84" rx="6.5" ry="4.5" fill="#FFFFFF" stroke="#4A352A" stroke-width="2.4"/>
-            <ellipse cx="60" cy="84" rx="6.5" ry="4.5" fill="#FFFFFF" stroke="#4A352A" stroke-width="2.4"/>
-            <!-- Tay tròn -->
-            <ellipse cx="29" cy="65" rx="6.5" ry="5" transform="rotate(-25 29 65)" fill="#FFFFFF" stroke="#4A352A" stroke-width="2.5"/>
-            <ellipse cx="71" cy="65" rx="6.5" ry="5" transform="rotate(25 71 65)" fill="#FFFFFF" stroke="#4A352A" stroke-width="2.5"/>
-            <!-- Đầu gấu tròn -->
-            <ellipse cx="50" cy="40" rx="25" ry="20.5" fill="#FFFFFF" stroke="#4A352A" stroke-width="2.6"/>
-            <!-- Mắt đen có đốm sáng -->
-            <circle cx="38.5" cy="39" r="3.2" fill="#3B261D"/>
-            <circle cx="61.5" cy="39" r="3.2" fill="#3B261D"/>
-            <circle cx="37.6" cy="37.8" r="1.1" fill="#FFFFFF"/>
-            <circle cx="60.6" cy="37.8" r="1.1" fill="#FFFFFF"/>
-            <!-- Má hồng + nét gạch manga -->
-            <ellipse cx="32" cy="45" rx="5.2" ry="3" fill="#FF8FAB" opacity="0.82"/>
-            <ellipse cx="68" cy="45" rx="5.2" ry="3" fill="#FF8FAB" opacity="0.82"/>
-            <path d="M30 46 L32 43.5 M33 46 L35 43.5" stroke="#FF5C8A" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M65 46 L67 43.5 M68 46 L70 43.5" stroke="#FF5C8A" stroke-width="1.2" stroke-linecap="round"/>
-            <!-- Mũi & miệng -->
-            <ellipse cx="50" cy="42.5" rx="2.8" ry="1.9" fill="#3B261D"/>
-            <path d="M45.5 46 Q50 50.5 54.5 46" stroke="#3B261D" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-            <!-- Tim nhỏ trước ngực -->
-            <path d="M50 70 C50 67, 45 66, 45 69.5 C45 72.5, 50 75, 50 75 C50 75, 55 72.5, 55 69.5 C55 66, 50 67, 50 70 Z" fill="#FF5C8A"/>
-          </svg>`
-        },
-        {
-          name: "Dudu",
-          svg: `<svg viewBox="0 0 100 100" fill="none">
-            <!-- Tai gấu nâu -->
-            <circle cx="30" cy="24" r="9.5" fill="#C2885C" stroke="#4A352A" stroke-width="2.6"/>
-            <circle cx="70" cy="24" r="9.5" fill="#C2885C" stroke="#4A352A" stroke-width="2.6"/>
-            <circle cx="30" cy="24.5" r="4.8" fill="#F5DFCA"/>
-            <circle cx="70" cy="24.5" r="4.8" fill="#F5DFCA"/>
-            <!-- Thân gấu nâu -->
-            <path d="M29 63 C27 77, 35 86, 44 86 L46 81 L54 81 L56 86 C65 86, 73 77, 71 63 C70 55, 65 51, 50 51 C35 51, 30 55, 29 63 Z" fill="#C2885C" stroke="#4A352A" stroke-width="2.6" stroke-linejoin="round"/>
-            <ellipse cx="50" cy="68" rx="12.5" ry="10.5" fill="#F7E3CE"/>
-            <!-- Chân & tay -->
-            <ellipse cx="40" cy="84" rx="6.5" ry="4.5" fill="#C2885C" stroke="#4A352A" stroke-width="2.4"/>
-            <ellipse cx="60" cy="84" rx="6.5" ry="4.5" fill="#C2885C" stroke="#4A352A" stroke-width="2.4"/>
-            <ellipse cx="29" cy="65" rx="6.5" ry="5" transform="rotate(-25 29 65)" fill="#C2885C" stroke="#4A352A" stroke-width="2.5"/>
-            <ellipse cx="71" cy="65" rx="6.5" ry="5" transform="rotate(25 71 65)" fill="#C2885C" stroke="#4A352A" stroke-width="2.5"/>
-            <!-- Đầu gấu nâu -->
-            <ellipse cx="50" cy="40" rx="25" ry="20.5" fill="#C2885C" stroke="#4A352A" stroke-width="2.6"/>
-            <!-- Mõm kem -->
-            <ellipse cx="50" cy="45" rx="8.5" ry="6" fill="#F7E3CE"/>
-            <!-- Mắt đen long lanh -->
-            <circle cx="38.5" cy="39" r="3.2" fill="#2D1B12"/>
-            <circle cx="61.5" cy="39" r="3.2" fill="#2D1B12"/>
-            <circle cx="37.6" cy="37.8" r="1.1" fill="#FFFFFF"/>
-            <circle cx="60.6" cy="37.8" r="1.1" fill="#FFFFFF"/>
-            <!-- Má hồng -->
-            <ellipse cx="32" cy="45" rx="5.2" ry="3" fill="#FF8FAB" opacity="0.78"/>
-            <ellipse cx="68" cy="45" rx="5.2" ry="3" fill="#FF8FAB" opacity="0.78"/>
-            <ellipse cx="50" cy="42.5" rx="2.8" ry="1.9" fill="#2D1B12"/>
-            <path d="M45.5 46 Q50 50.5 54.5 46" stroke="#2D1B12" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-          </svg>`
-        },
-        {
-          name: "Chiikawa",
-          svg: `<svg viewBox="0 0 100 100" fill="none">
-            <!-- Tai tròn nhỏ kiểu Nagano -->
-            <circle cx="31" cy="24" r="7.8" fill="#FFFDF9" stroke="#2D2327" stroke-width="2.6"/>
-            <circle cx="69" cy="24" r="7.8" fill="#FFFDF9" stroke="#2D2327" stroke-width="2.6"/>
-            <circle cx="31.5" cy="24.5" r="4" fill="#FFB8CE"/>
-            <circle cx="68.5" cy="24.5" r="4" fill="#FFB8CE"/>
-            <!-- Đuôi tròn xù -->
-            <circle cx="25" cy="74" r="5" fill="#FFFDF9" stroke="#2D2327" stroke-width="2.3"/>
-            <!-- Thân hình hạt đậu/mochi liền khối đặc trưng Chiikawa -->
-            <path d="M50 21 C34 21, 25 32, 26 46 C26 53, 25 65, 29 76 C31 82, 36 85, 42 85 L44 80 L56 80 L58 85 C64 85, 69 82, 71 76 C75 65, 74 53, 74 46 C75 32, 66 21, 50 21 Z" fill="#FFFDF9" stroke="#2D2327" stroke-width="2.6" stroke-linejoin="round"/>
-            <!-- Tay nhỏ mũm mĩm -->
-            <path d="M27 56 C20 58, 19 65, 26 66" fill="#FFFDF9" stroke="#2D2327" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M73 56 C80 58, 81 65, 74 66" fill="#FFFDF9" stroke="#2D2327" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Mắt to tròn có 2 đốm sáng kiểu truyện -->
-            <circle cx="39" cy="40" r="3.6" fill="#2D2327"/>
-            <circle cx="61" cy="40" r="3.6" fill="#2D2327"/>
-            <circle cx="37.8" cy="38.6" r="1.3" fill="#FFFFFF"/>
-            <circle cx="59.8" cy="38.6" r="1.3" fill="#FFFFFF"/>
-            <circle cx="40.3" cy="41.4" r="0.7" fill="#FFFFFF"/>
-            <circle cx="62.3" cy="41.4" r="0.7" fill="#FFFFFF"/>
-            <!-- Lông mày nhỏ dịu dàng -->
-            <path d="M36 33.5 Q39 32 42 33.5" stroke="#2D2327" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M58 33.5 Q61 32 64 33.5" stroke="#2D2327" stroke-width="1.6" stroke-linecap="round"/>
-            <!-- Má hồng + sọc gạch -->
-            <ellipse cx="32.5" cy="47" rx="5.2" ry="3" fill="#FF9EBB" opacity="0.88"/>
-            <ellipse cx="67.5" cy="47" rx="5.2" ry="3" fill="#FF9EBB" opacity="0.88"/>
-            <path d="M30.5 48 L32.5 45.5 M33.5 48 L35.5 45.5" stroke="#F472B6" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M64.5 48 L66.5 45.5 M67.5 48 L69.5 45.5" stroke="#F472B6" stroke-width="1.2" stroke-linecap="round"/>
-            <!-- Miệng chữ w nhỏ -->
-            <path d="M45.5 46.5 Q47.8 50 50 46.5 Q52.2 50 54.5 46.5" stroke="#2D2327" stroke-width="2" stroke-linecap="round" fill="none"/>
-          </svg>`
-        },
-        {
-          name: "Hachiware",
-          svg: `<svg viewBox="0 0 100 100" fill="none">
-            <!-- Tai mèo nhọn xanh dương -->
-            <path d="M27 36 L24 13 L43 24 Z" fill="#68A8F8" stroke="#2D2327" stroke-width="2.6" stroke-linejoin="round"/>
-            <path d="M73 36 L76 13 L57 24 Z" fill="#68A8F8" stroke="#2D2327" stroke-width="2.6" stroke-linejoin="round"/>
-            <path d="M29 31 L27.5 19 L39 25 Z" fill="#FFB8CE"/>
-            <path d="M71 31 L72.5 19 L61 25 Z" fill="#FFB8CE"/>
-            <!-- Đuôi mèo cong -->
-            <path d="M27 74 C16 74, 14 63, 21 60" stroke="#2D2327" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-            <path d="M27 74 C16 74, 14 63, 21 60" stroke="#68A8F8" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-            <!-- Thân liền khối mochi -->
-            <path d="M50 21 C34 21, 25 32, 26 46 C26 53, 25 65, 29 76 C31 82, 36 85, 42 85 L44 80 L56 80 L58 85 C64 85, 69 82, 71 76 C75 65, 74 53, 74 46 C75 32, 66 21, 50 21 Z" fill="#FFFFFF" stroke="#2D2327" stroke-width="2.6" stroke-linejoin="round"/>
-            <!-- Mảng lông xanh chia ngôi (Hachiware) -->
-            <path d="M26.5 39 C27.5 26, 39 21, 50 21 C61 21, 72.5 26, 73.5 39 C66 32, 57 31, 50 36 C43 31, 34 32, 26.5 39 Z" fill="#68A8F8" stroke="#2D2327" stroke-width="2.2" stroke-linejoin="round"/>
-            <!-- Tay nhỏ -->
-            <path d="M27 56 C20 58, 19 65, 26 66" fill="#FFFFFF" stroke="#2D2327" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M73 56 C80 58, 81 65, 74 66" fill="#FFFFFF" stroke="#2D2327" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Mắt to lấp lánh -->
-            <circle cx="39" cy="42" r="3.5" fill="#2D2327"/>
-            <circle cx="61" cy="42" r="3.5" fill="#2D2327"/>
-            <circle cx="37.8" cy="40.6" r="1.3" fill="#FFFFFF"/>
-            <circle cx="59.8" cy="40.6" r="1.3" fill="#FFFFFF"/>
-            <!-- Má hồng -->
-            <ellipse cx="32.5" cy="48.5" rx="5" ry="2.9" fill="#FF9EBB" opacity="0.88"/>
-            <ellipse cx="67.5" cy="48.5" rx="5" ry="2.9" fill="#FF9EBB" opacity="0.88"/>
-            <!-- Miệng mèo chữ w -->
-            <path d="M45.5 47.5 Q47.8 51 50 47.5 Q52.2 51 54.5 47.5" stroke="#2D2327" stroke-width="2" stroke-linecap="round" fill="none"/>
-          </svg>`
-        },
-        {
-          name: "Usagi",
-          svg: `<svg viewBox="0 0 100 105" fill="none">
-            <!-- Tai thỏ dài vàng kem -->
-            <ellipse cx="38" cy="18" rx="6.8" ry="17" transform="rotate(-7 38 18)" fill="#FEF08A" stroke="#2D2327" stroke-width="2.6"/>
-            <ellipse cx="62" cy="18" rx="6.8" ry="17" transform="rotate(7 62 18)" fill="#FEF08A" stroke="#2D2327" stroke-width="2.6"/>
-            <ellipse cx="38.2" cy="19" rx="3.4" ry="11" transform="rotate(-7 38.2 19)" fill="#FFB8CE"/>
-            <ellipse cx="61.8" cy="19" rx="3.4" ry="11" transform="rotate(7 61.8 19)" fill="#FFB8CE"/>
-            <!-- Đuôi thỏ tròn -->
-            <circle cx="25" cy="79" r="5" fill="#FFFBEB" stroke="#2D2327" stroke-width="2.3"/>
-            <!-- Thân liền khối mochi -->
-            <path d="M50 27 C34 27, 25 38, 26 52 C26 59, 25 71, 29 82 C31 88, 36 91, 42 91 L44 86 L56 86 L58 91 C64 91, 69 88, 71 82 C75 71, 74 59, 74 52 C75 38, 66 27, 50 27 Z" fill="#FEF08A" stroke="#2D2327" stroke-width="2.6" stroke-linejoin="round"/>
-            <!-- Tay giơ tinh nghịch -->
-            <path d="M27 61 C19 60, 18 67, 26 69" fill="#FEF08A" stroke="#2D2327" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M73 61 C81 60, 82 67, 74 69" fill="#FEF08A" stroke="#2D2327" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Mắt tinh nghịch đặc trưng Usagi -->
-            <circle cx="39" cy="46" r="3.5" fill="#2D2327"/>
-            <circle cx="61" cy="46" r="3.5" fill="#2D2327"/>
-            <circle cx="37.8" cy="44.6" r="1.3" fill="#FFFFFF"/>
-            <circle cx="59.8" cy="44.6" r="1.3" fill="#FFFFFF"/>
-            <path d="M35.5 40.5 Q39 38.5 42.5 40.5" stroke="#2D2327" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="M57.5 40.5 Q61 38.5 64.5 40.5" stroke="#2D2327" stroke-width="1.7" stroke-linecap="round"/>
-            <!-- Má hồng + gạch má -->
-            <ellipse cx="32.5" cy="52" rx="5" ry="2.9" fill="#FF9EBB" opacity="0.88"/>
-            <ellipse cx="67.5" cy="52" rx="5" ry="2.9" fill="#FF9EBB" opacity="0.88"/>
-            <path d="M30.5 53 L32.5 50.5 M33.5 53 L35.5 50.5" stroke="#F472B6" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M64.5 53 L66.5 50.5 M67.5 53 L69.5 50.5" stroke="#F472B6" stroke-width="1.2" stroke-linecap="round"/>
-            <!-- Miệng cười năng động -->
-            <path d="M45 51.5 Q47.5 55 50 51.5 Q52.5 55 55 51.5" stroke="#2D2327" stroke-width="2" stroke-linecap="round" fill="none"/>
-            <path d="M47.5 53.5 Q50 58 52.5 53.5 Z" fill="#FF8FAB"/>
-          </svg>`
-        }
+        { name: "Cinnamoroll", src: "./chars/cinnamoroll.png", wide: true },
+        { name: "Bubu", src: "./chars/bubu.png" },
+        { name: "Dudu", src: "./chars/dudu.png" },
+        { name: "Chiikawa", src: "./chars/chiikawa.png" },
+        { name: "Hachiware", src: "./chars/hachiware.png" },
+        { name: "Usagi", src: "./chars/usagi.png" }
       ];
 
       function initKawaiiRoamers() {
         if (!roamContainer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const pad = 28;
-        const size = 74;
+        const size = 84;
 
         const agents = KAWAII_CHARACTERS.map((char, idx) => {
           const el = document.createElement("div");
-          el.className = "kawaii-char";
-          el.innerHTML = `<div class="kawaii-char-inner"><div class="kawaii-sprite">${char.svg}</div></div>`;
+          el.className = char.wide ? "kawaii-char wide" : "kawaii-char";
+          el.innerHTML = `<div class="kawaii-char-inner"><div class="kawaii-sprite"><img src="${char.src}" alt="" draggable="false" /></div></div>`;
           roamContainer.appendChild(el);
 
           const w = window.innerWidth;
