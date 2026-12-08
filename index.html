@@ -1368,13 +1368,15 @@
       let playerReady = false;
       let isPlaying = false;
       let userPaused = false;
-      let pendingPlay = false;
+      let needsUnmute = false;
 
       function updateMusicUI(playing, label) {
         isPlaying = playing;
-        musicToggle.classList.toggle("playing", playing);
+        musicToggle.classList.toggle("playing", playing && !needsUnmute);
         if (label) {
           musicStatus.textContent = label;
+        } else if (playing && needsUnmute) {
+          musicStatus.textContent = "Chạm màn hình để bật tiếng";
         } else {
           musicStatus.textContent = playing ? "Đang phát • Chạm để tắt" : "Đã tạm dừng • Chạm để bật";
         }
@@ -1382,20 +1384,28 @@
 
       function tryPlayMusic() {
         if (!playerReady || !ytPlayer) {
-          pendingPlay = true;
           updateMusicUI(false, "Đang tải nhạc...");
           return;
         }
+        needsUnmute = false;
         ytPlayer.unMute();
         ytPlayer.setVolume(80);
         ytPlayer.playVideo();
+      }
+
+      function fallbackMutedAutoplay() {
+        if (!playerReady || !ytPlayer || userPaused) return;
+        needsUnmute = true;
+        ytPlayer.mute();
+        ytPlayer.playVideo();
+        updateMusicUI(true, "Chạm màn hình để bật tiếng");
       }
 
       window.onYouTubeIframeAPIReady = function () {
         ytPlayer = new YT.Player("ytPlayerMount", {
           videoId: YT_VIDEO_ID,
           playerVars: {
-            autoplay: 0,
+            autoplay: 1,
             controls: 0,
             loop: 1,
             playlist: YT_VIDEO_ID,
@@ -1405,13 +1415,24 @@
           events: {
             onReady: function () {
               playerReady = true;
-              if (pendingPlay && !userPaused) {
-                pendingPlay = false;
+              if (!userPaused) {
                 tryPlayMusic();
+                // Nếu trình duyệt chặn tự phát có tiếng, chuyển sang phát tắt tiếng chờ chạm để bật tiếng ngay
+                setTimeout(() => {
+                  if (!userPaused && ytPlayer && ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
+                    fallbackMutedAutoplay();
+                  }
+                }, 1200);
               }
+            },
+            onAutoplayBlocked: function () {
+              fallbackMutedAutoplay();
             },
             onStateChange: function (event) {
               if (event.data === YT.PlayerState.PLAYING) {
+                if (!ytPlayer.isMuted()) {
+                  needsUnmute = false;
+                }
                 updateMusicUI(true);
               } else if (event.data === YT.PlayerState.PAUSED) {
                 updateMusicUI(false);
@@ -1428,9 +1449,8 @@
 
       musicToggle.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (isPlaying) {
+        if (isPlaying && !needsUnmute) {
           userPaused = true;
-          pendingPlay = false;
           if (ytPlayer && playerReady) ytPlayer.pauseVideo();
           updateMusicUI(false);
         } else {
@@ -1439,15 +1459,20 @@
         }
       });
 
-      // Tự động bật nhạc ở lần chạm đầu tiên vào trang (tuân thủ chính sách autoplay của trình duyệt)
+      // Tự bật tiếng ngay khi có tương tác đầu tiên nếu trình duyệt chặn autoplay có tiếng lúc mới vào trang
       function unlockAudioOnFirstGesture() {
-        if (!isPlaying && !userPaused) {
+        if (userPaused) return;
+        if (!isPlaying || needsUnmute) {
           tryPlayMusic();
         }
-        document.removeEventListener("pointerdown", unlockAudioOnFirstGesture);
-        document.removeEventListener("keydown", unlockAudioOnFirstGesture);
+        if (playerReady && !needsUnmute) {
+          document.removeEventListener("click", unlockAudioOnFirstGesture);
+          document.removeEventListener("touchend", unlockAudioOnFirstGesture);
+          document.removeEventListener("keydown", unlockAudioOnFirstGesture);
+        }
       }
-      document.addEventListener("pointerdown", unlockAudioOnFirstGesture, { passive: true });
+      document.addEventListener("click", unlockAudioOnFirstGesture, { passive: true });
+      document.addEventListener("touchend", unlockAudioOnFirstGesture, { passive: true });
       document.addEventListener("keydown", unlockAudioOnFirstGesture, { passive: true });
 
       const ytScript = document.createElement("script");
