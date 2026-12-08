@@ -795,10 +795,113 @@
         transform: none !important;
       }
     }
+
+    /* Nút điều khiển nhạc nền */
+    .music-toggle {
+      position: fixed;
+      top: clamp(14px, 3vh, 26px);
+      left: clamp(14px, 3.5vw, 28px);
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 215, 116, 0.36);
+      background: rgba(6, 23, 32, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff6df;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38), 0 0 16px rgba(247, 215, 116, 0.12);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .music-toggle:hover {
+      transform: translateY(-1px);
+      border-color: rgba(247, 215, 116, 0.7);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 22px rgba(247, 215, 116, 0.24);
+    }
+
+    .music-toggle:active {
+      transform: scale(0.97);
+    }
+
+    .music-disc {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 35% 30%, #ffe9a8, #d99b38);
+      color: #061720;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(247, 215, 116, 0.45);
+    }
+
+    .music-toggle.playing .music-disc {
+      animation: discSpin 4.5s linear infinite;
+    }
+
+    @keyframes discSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .music-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+      max-width: min(54vw, 220px);
+    }
+
+    .music-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      color: #fff6df;
+    }
+
+    .music-status {
+      font-size: 11px;
+      color: #f7d774;
+      opacity: 0.9;
+    }
+
+    .yt-hidden-player {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
   </style>
 </head>
 
 <body>
+  <button id="musicToggle" class="music-toggle" type="button" aria-label="Phát hoặc tạm dừng nhạc Chẳng Giống Giáng Sinh (Kirimi Remix)">
+    <span class="music-disc" aria-hidden="true">♪</span>
+    <span class="music-meta">
+      <span class="music-title">Chẳng Giống Giáng Sinh (Kirimi Remix)</span>
+      <span id="musicStatus" class="music-status">Chạm để bật nhạc</span>
+    </span>
+  </button>
+  <div id="ytPlayerMount" class="yt-hidden-player" aria-hidden="true"></div>
+
   <main class="scene" id="scene">
     <div class="aurora" aria-hidden="true"></div>
     <div class="moon" aria-hidden="true"></div>
@@ -1256,6 +1359,100 @@
       initSky();
       animateSky();
       renderTree();
+
+      // Trình phát nhạc nền YouTube: Chẳng Giống Giáng Sinh (Kirimi Remix)
+      const YT_VIDEO_ID = "13QFPIznmdE";
+      const musicToggle = document.getElementById("musicToggle");
+      const musicStatus = document.getElementById("musicStatus");
+      let ytPlayer = null;
+      let playerReady = false;
+      let isPlaying = false;
+      let userPaused = false;
+      let pendingPlay = false;
+
+      function updateMusicUI(playing, label) {
+        isPlaying = playing;
+        musicToggle.classList.toggle("playing", playing);
+        if (label) {
+          musicStatus.textContent = label;
+        } else {
+          musicStatus.textContent = playing ? "Đang phát • Chạm để tắt" : "Đã tạm dừng • Chạm để bật";
+        }
+      }
+
+      function tryPlayMusic() {
+        if (!playerReady || !ytPlayer) {
+          pendingPlay = true;
+          updateMusicUI(false, "Đang tải nhạc...");
+          return;
+        }
+        ytPlayer.unMute();
+        ytPlayer.setVolume(80);
+        ytPlayer.playVideo();
+      }
+
+      window.onYouTubeIframeAPIReady = function () {
+        ytPlayer = new YT.Player("ytPlayerMount", {
+          videoId: YT_VIDEO_ID,
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: YT_VIDEO_ID,
+            playsinline: 1,
+            rel: 0
+          },
+          events: {
+            onReady: function () {
+              playerReady = true;
+              if (pendingPlay && !userPaused) {
+                pendingPlay = false;
+                tryPlayMusic();
+              }
+            },
+            onStateChange: function (event) {
+              if (event.data === YT.PlayerState.PLAYING) {
+                updateMusicUI(true);
+              } else if (event.data === YT.PlayerState.PAUSED) {
+                updateMusicUI(false);
+              } else if (event.data === YT.PlayerState.ENDED) {
+                ytPlayer.playVideo();
+              }
+            },
+            onError: function () {
+              updateMusicUI(false, "Không tải được nhạc");
+            }
+          }
+        });
+      };
+
+      musicToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (isPlaying) {
+          userPaused = true;
+          pendingPlay = false;
+          if (ytPlayer && playerReady) ytPlayer.pauseVideo();
+          updateMusicUI(false);
+        } else {
+          userPaused = false;
+          tryPlayMusic();
+        }
+      });
+
+      // Tự động bật nhạc ở lần chạm đầu tiên vào trang (tuân thủ chính sách autoplay của trình duyệt)
+      function unlockAudioOnFirstGesture() {
+        if (!isPlaying && !userPaused) {
+          tryPlayMusic();
+        }
+        document.removeEventListener("pointerdown", unlockAudioOnFirstGesture);
+        document.removeEventListener("keydown", unlockAudioOnFirstGesture);
+      }
+      document.addEventListener("pointerdown", unlockAudioOnFirstGesture, { passive: true });
+      document.addEventListener("keydown", unlockAudioOnFirstGesture, { passive: true });
+
+      const ytScript = document.createElement("script");
+      ytScript.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(ytScript);
     })();
   </script>
 </body>
