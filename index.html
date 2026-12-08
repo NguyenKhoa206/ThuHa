@@ -19,8 +19,8 @@
       padding: 0;
       width: 100%;
       min-height: 100%;
-      background-color: #03090d;
-      color: #fff6df;
+      background-color: #f48fb1;
+      color: #fff8fc;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -35,22 +35,22 @@
       justify-content: center;
       padding: clamp(16px, 3vh, 36px) 10px clamp(26px, 4.5vh, 44px);
       background:
-        radial-gradient(ellipse 68% 42% at 50% 18%, rgba(28, 108, 92, 0.24) 0%, transparent 65%),
-        radial-gradient(ellipse 56% 50% at 50% 48%, rgba(16, 78, 60, 0.42) 0%, rgba(8, 32, 36, 0.22) 52%, transparent 78%),
-        radial-gradient(circle at 50% 12%, rgba(247, 215, 116, 0.16) 0%, transparent 38%),
-        linear-gradient(180deg, #02080d 0%, #061720 48%, #041017 82%, #03090d 100%);
+        radial-gradient(ellipse 68% 42% at 50% 18%, rgba(255, 228, 240, 0.56) 0%, transparent 65%),
+        radial-gradient(ellipse 56% 50% at 50% 48%, rgba(255, 166, 203, 0.48) 0%, rgba(244, 114, 168, 0.25) 52%, transparent 78%),
+        radial-gradient(circle at 50% 12%, rgba(255, 242, 248, 0.46) 0%, transparent 40%),
+        linear-gradient(180deg, #ffd6e7 0%, #ffb4d2 36%, #f98ab8 72%, #ec6da2 100%);
       user-select: none;
       overflow: hidden;
     }
 
-    /* Cực quang nhẹ phía bầu trời đêm */
+    /* Cực quang hồng phấn nhẹ phía bầu trời */
     .aurora {
       position: fixed;
       inset: -10% -15% auto -15%;
       height: 55vh;
       background:
-        radial-gradient(ellipse 42% 65% at 32% 35%, rgba(52, 211, 153, 0.12) 0%, transparent 70%),
-        radial-gradient(ellipse 38% 60% at 70% 30%, rgba(247, 215, 116, 0.08) 0%, transparent 72%);
+        radial-gradient(ellipse 42% 65% at 32% 35%, rgba(255, 222, 238, 0.55) 0%, transparent 70%),
+        radial-gradient(ellipse 38% 60% at 70% 30%, rgba(255, 240, 210, 0.32) 0%, transparent 72%);
       filter: blur(36px);
       pointer-events: none;
       z-index: 0;
@@ -77,14 +77,14 @@
       width: clamp(34px, 4.8vw, 52px);
       height: clamp(34px, 4.8vw, 52px);
       border-radius: 50%;
-      box-shadow: inset -11px -4px 0 0 #fff4cf, 0 0 26px rgba(255, 240, 185, 0.35);
-      opacity: 0.78;
+      box-shadow: inset -11px -4px 0 0 #fff7fb, 0 0 28px rgba(255, 232, 244, 0.78);
+      opacity: 0.9;
       pointer-events: none;
       z-index: 0;
       transform: rotate(-18deg);
     }
 
-    /* Nền đồi tuyết mờ dưới chân cảnh */
+    /* Nền đồi tuyết hồng kem dưới chân cảnh */
     .snow-hill {
       position: fixed;
       left: -10%;
@@ -92,8 +92,8 @@
       bottom: -34px;
       height: clamp(82px, 13vh, 130px);
       border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-      background: radial-gradient(ellipse at 50% 0%, rgba(226, 242, 255, 0.22) 0%, rgba(160, 196, 224, 0.1) 46%, rgba(8, 22, 30, 0.02) 85%);
-      border-top: 1px solid rgba(226, 242, 255, 0.16);
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 246, 251, 0.58) 0%, rgba(255, 210, 230, 0.32) 48%, rgba(236, 109, 162, 0.08) 85%);
+      border-top: 1px solid rgba(255, 255, 255, 0.58);
       filter: blur(1px);
       pointer-events: none;
       z-index: 1;
@@ -758,8 +758,8 @@
       font-style: italic;
       font-size: clamp(14px, 2.2vw, 18px);
       letter-spacing: 0.06em;
-      color: rgba(255, 244, 214, 0.92);
-      text-shadow: 0 0 18px rgba(247, 215, 116, 0.48);
+      color: #fff8fc;
+      text-shadow: 0 2px 10px rgba(157, 23, 77, 0.52), 0 0 18px rgba(255, 238, 246, 0.75);
       opacity: 0;
       transform: translateY(10px);
       transition: opacity 1s ease, transform 1s ease;
@@ -807,17 +807,17 @@
       gap: 9px;
       padding: 8px 14px 8px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(247, 215, 116, 0.36);
-      background: rgba(6, 23, 32, 0.72);
+      border: 1px solid rgba(255, 224, 238, 0.65);
+      background: rgba(157, 23, 77, 0.54);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      color: #fff6df;
+      color: #fff8fc;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       font-size: 13px;
       font-weight: 500;
       letter-spacing: 0.01em;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38), 0 0 16px rgba(247, 215, 116, 0.12);
+      box-shadow: 0 6px 20px rgba(131, 24, 67, 0.28), 0 0 16px rgba(255, 214, 235, 0.35);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -889,6 +889,65 @@
       opacity: 0;
       pointer-events: none;
     }
+
+    /* Các nhân vật cute chạy xung quanh: Cinnamoroll, Bubu, Dudu, Chiikawa */
+    .kawaii-roamers {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .kawaii-char {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: clamp(56px, 8.5vw, 78px);
+      height: clamp(56px, 8.5vw, 78px);
+      will-change: transform;
+      filter: drop-shadow(0 6px 10px rgba(131, 24, 67, 0.22));
+    }
+
+    .kawaii-char-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kawaii-sprite {
+      width: 100%;
+      height: 100%;
+    }
+
+    .kawaii-char svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .kawaii-tag {
+      margin-top: -4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #be185d;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 6px rgba(157, 23, 77, 0.18);
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .kawaii-roamers {
+        display: none;
+      }
+    }
   </style>
 </head>
 
@@ -907,6 +966,7 @@
     <div class="moon" aria-hidden="true"></div>
     <div class="snow-hill" aria-hidden="true"></div>
     <canvas id="skyCanvas" aria-hidden="true"></canvas>
+    <div id="kawaiiRoamers" class="kawaii-roamers" aria-hidden="true"></div>
 
     <section class="tree-stage" aria-label="Cây thông Noel Thu Hà">
       <div class="tree-frame">
@@ -1478,6 +1538,170 @@
       const ytScript = document.createElement("script");
       ytScript.src = "https://www.youtube.com/iframe_api";
       document.head.appendChild(ytScript);
+
+      // 4 nhân vật cute: Cinnamoroll, Bubu, Dudu, Chiikawa chạy xung quanh màn hình
+      const roamContainer = document.getElementById("kawaiiRoamers");
+      const KAWAII_CHARACTERS = [
+        {
+          name: "Cinnamoroll",
+          svg: `<svg viewBox="0 0 100 90" fill="none">
+            <ellipse cx="20" cy="48" rx="17" ry="9" transform="rotate(-18 20 48)" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+            <ellipse cx="80" cy="48" rx="17" ry="9" transform="rotate(18 80 48)" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+            <path d="M24 62 C18 62, 16 70, 22 72 C27 73, 29 67, 25 65" stroke="#E2E8F0" stroke-width="2.5" fill="#FFFFFF" stroke-linecap="round"/>
+            <ellipse cx="50" cy="64" rx="18" ry="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+            <ellipse cx="42" cy="77" rx="6" ry="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6"/>
+            <ellipse cx="58" cy="77" rx="6" ry="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6"/>
+            <ellipse cx="50" cy="41" rx="22" ry="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+            <ellipse cx="40" cy="41" rx="2.7" ry="3.8" fill="#5BB5FF"/>
+            <ellipse cx="60" cy="41" rx="2.7" ry="3.8" fill="#5BB5FF"/>
+            <ellipse cx="34" cy="46" rx="4.2" ry="2.4" fill="#FF9EBB" opacity="0.85"/>
+            <ellipse cx="66" cy="46" rx="4.2" ry="2.4" fill="#FF9EBB" opacity="0.85"/>
+            <path d="M46 46 Q48 49 50 46 Q52 49 54 46" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M45 24 L50 28 L55 24 L53 20 L47 20 Z" fill="#FF85B3"/>
+            <circle cx="50" cy="24" r="2.2" fill="#FFF5F8"/>
+          </svg>`
+        },
+        {
+          name: "Bubu",
+          svg: `<svg viewBox="0 0 100 90" fill="none">
+            <circle cx="32" cy="24" r="8.5" fill="#FFFFFF" stroke="#E2D5DC" stroke-width="2"/>
+            <circle cx="68" cy="24" r="8.5" fill="#FFFFFF" stroke="#E2D5DC" stroke-width="2"/>
+            <circle cx="32" cy="24" r="4.5" fill="#FFB3C9"/>
+            <circle cx="68" cy="24" r="4.5" fill="#FFB3C9"/>
+            <ellipse cx="50" cy="64" rx="20" ry="16" fill="#FFFFFF" stroke="#E2D5DC" stroke-width="2"/>
+            <ellipse cx="33" cy="62" rx="6" ry="4.5" transform="rotate(-25 33 62)" fill="#FFFFFF" stroke="#E2D5DC" stroke-width="1.8"/>
+            <ellipse cx="67" cy="62" rx="6" ry="4.5" transform="rotate(25 67 62)" fill="#FFFFFF" stroke="#E2D5DC" stroke-width="1.8"/>
+            <ellipse cx="42" cy="78" rx="6.5" ry="4" fill="#FFFFFF" stroke="#E2D5DC" stroke-width="1.8"/>
+            <ellipse cx="58" cy="78" rx="6.5" ry="4" fill="#FFFFFF" stroke="#E2D5DC" stroke-width="1.8"/>
+            <ellipse cx="50" cy="41" rx="23" ry="19" fill="#FFFFFF" stroke="#E2D5DC" stroke-width="2"/>
+            <circle cx="40" cy="40" r="2.7" fill="#3B2F2F"/>
+            <circle cx="60" cy="40" r="2.7" fill="#3B2F2F"/>
+            <ellipse cx="34" cy="46" rx="4.5" ry="2.6" fill="#FF8FAB" opacity="0.85"/>
+            <ellipse cx="66" cy="46" rx="4.5" ry="2.6" fill="#FF8FAB" opacity="0.85"/>
+            <ellipse cx="50" cy="45" rx="6" ry="4.2" fill="#FFF1F5"/>
+            <ellipse cx="50" cy="43.5" rx="2.2" ry="1.5" fill="#3B2F2F"/>
+            <path d="M47 46 Q50 49 53 46" stroke="#3B2F2F" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+          </svg>`
+        },
+        {
+          name: "Dudu",
+          svg: `<svg viewBox="0 0 100 90" fill="none">
+            <circle cx="32" cy="24" r="8.5" fill="#B9835A" stroke="#8C5B38" stroke-width="2"/>
+            <circle cx="68" cy="24" r="8.5" fill="#B9835A" stroke="#8C5B38" stroke-width="2"/>
+            <circle cx="32" cy="24" r="4.5" fill="#F2D1B3"/>
+            <circle cx="68" cy="24" r="4.5" fill="#F2D1B3"/>
+            <ellipse cx="50" cy="64" rx="20" ry="16" fill="#B9835A" stroke="#8C5B38" stroke-width="2"/>
+            <ellipse cx="50" cy="66" rx="12" ry="10" fill="#F5DFCA"/>
+            <ellipse cx="33" cy="62" rx="6" ry="4.5" transform="rotate(-25 33 62)" fill="#B9835A" stroke="#8C5B38" stroke-width="1.8"/>
+            <ellipse cx="67" cy="62" rx="6" ry="4.5" transform="rotate(25 67 62)" fill="#B9835A" stroke="#8C5B38" stroke-width="1.8"/>
+            <ellipse cx="42" cy="78" rx="6.5" ry="4" fill="#B9835A" stroke="#8C5B38" stroke-width="1.8"/>
+            <ellipse cx="58" cy="78" rx="6.5" ry="4" fill="#B9835A" stroke="#8C5B38" stroke-width="1.8"/>
+            <ellipse cx="50" cy="41" rx="23" ry="19" fill="#B9835A" stroke="#8C5B38" stroke-width="2"/>
+            <circle cx="40" cy="40" r="2.7" fill="#2D1E17"/>
+            <circle cx="60" cy="40" r="2.7" fill="#2D1E17"/>
+            <ellipse cx="34" cy="46" rx="4.5" ry="2.6" fill="#FF8FAB" opacity="0.8"/>
+            <ellipse cx="66" cy="46" rx="4.5" ry="2.6" fill="#FF8FAB" opacity="0.8"/>
+            <ellipse cx="50" cy="45" rx="6.5" ry="4.5" fill="#F5DFCA"/>
+            <ellipse cx="50" cy="43.5" rx="2.3" ry="1.6" fill="#2D1E17"/>
+            <path d="M47 46 Q50 49 53 46" stroke="#2D1E17" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+          </svg>`
+        },
+        {
+          name: "Chiikawa",
+          svg: `<svg viewBox="0 0 100 90" fill="none">
+            <circle cx="33" cy="23" r="7.5" fill="#FFFDF9" stroke="#E6D5DC" stroke-width="2"/>
+            <circle cx="67" cy="23" r="7.5" fill="#FFFDF9" stroke="#E6D5DC" stroke-width="2"/>
+            <circle cx="33" cy="23" r="4" fill="#FFB8CE"/>
+            <circle cx="67" cy="23" r="4" fill="#FFB8CE"/>
+            <ellipse cx="50" cy="64" rx="18" ry="14.5" fill="#FFFDF9" stroke="#E6D5DC" stroke-width="2"/>
+            <ellipse cx="34" cy="61" rx="5.5" ry="4" transform="rotate(-22 34 61)" fill="#FFFDF9" stroke="#E6D5DC" stroke-width="1.8"/>
+            <ellipse cx="66" cy="61" rx="5.5" ry="4" transform="rotate(22 66 61)" fill="#FFFDF9" stroke="#E6D5DC" stroke-width="1.8"/>
+            <ellipse cx="43" cy="77" rx="5.5" ry="4" fill="#FFFDF9" stroke="#E6D5DC" stroke-width="1.8"/>
+            <ellipse cx="57" cy="77" rx="5.5" ry="4" fill="#FFFDF9" stroke="#E6D5DC" stroke-width="1.8"/>
+            <ellipse cx="50" cy="42" rx="22.5" ry="19.5" fill="#FFFDF9" stroke="#E6D5DC" stroke-width="2"/>
+            <circle cx="40.5" cy="40" r="3" fill="#2D2327"/>
+            <circle cx="59.5" cy="40" r="3" fill="#2D2327"/>
+            <circle cx="41.5" cy="39" r="1" fill="#FFFFFF"/>
+            <circle cx="60.5" cy="39" r="1" fill="#FFFFFF"/>
+            <ellipse cx="33.5" cy="45.5" rx="4.5" ry="2.6" fill="#FF9EBB" opacity="0.88"/>
+            <ellipse cx="66.5" cy="45.5" rx="4.5" ry="2.6" fill="#FF9EBB" opacity="0.88"/>
+            <path d="M46.5 45.5 Q48.2 48.5 50 45.5 Q51.8 48.5 53.5 45.5" stroke="#4A3B40" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+            <path d="M48.5 34 Q50 32.5 51.5 34" stroke="#F472B6" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          </svg>`
+        }
+      ];
+
+      function initKawaiiRoamers() {
+        if (!roamContainer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const pad = 28;
+        const size = 74;
+
+        const agents = KAWAII_CHARACTERS.map((char, idx) => {
+          const el = document.createElement("div");
+          el.className = "kawaii-char";
+          el.innerHTML = `<div class="kawaii-char-inner"><div class="kawaii-sprite">${char.svg}</div><span class="kawaii-tag">${char.name}</span></div>`;
+          roamContainer.appendChild(el);
+
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          const startX = (w / 5) * (idx + 1) - size / 2;
+          const startY = h * (0.24 + (idx % 2) * 0.45);
+          return {
+            el,
+            sprite: el.querySelector(".kawaii-sprite"),
+            x: startX,
+            y: startY,
+            tx: Math.random() * Math.max(80, w - size - pad * 2) + pad,
+            ty: Math.random() * Math.max(80, h - size - pad * 2) + pad,
+            speed: 1.05 + idx * 0.16,
+            phase: idx * 1.4,
+            facing: 1
+          };
+        });
+
+        function pickTarget(a) {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          a.tx = Math.random() * Math.max(80, w - size - pad * 2) + pad;
+          a.ty = Math.random() * Math.max(80, h - size - pad * 2) + pad;
+        }
+
+        function tickRoamers() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          for (const a of agents) {
+            const dx = a.tx - a.x;
+            const dy = a.ty - a.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < 14) {
+              pickTarget(a);
+            } else {
+              const vx = (dx / dist) * a.speed;
+              const vy = (dy / dist) * a.speed;
+              a.x += vx;
+              a.y += vy;
+              if (Math.abs(vx) > 0.12) {
+                a.facing = vx >= 0 ? 1 : -1;
+              }
+            }
+
+            a.x = Math.max(8, Math.min(w - size - 8, a.x));
+            a.y = Math.max(54, Math.min(h - size - 8, a.y));
+            a.phase += 0.14;
+
+            const hopY = -Math.abs(Math.sin(a.phase)) * 8;
+            const tilt = Math.sin(a.phase) * 5 * a.facing;
+            a.el.style.transform = `translate3d(${a.x.toFixed(1)}px, ${(a.y + hopY).toFixed(1)}px, 0)`;
+            a.sprite.style.transform = `scaleX(${a.facing}) rotate(${tilt.toFixed(1)}deg)`;
+          }
+          requestAnimationFrame(tickRoamers);
+        }
+
+        requestAnimationFrame(tickRoamers);
+      }
+
+      initKawaiiRoamers();
     })();
   </script>
 </body>
